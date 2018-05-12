@@ -28,7 +28,7 @@ output-metrics: [ e2e-pdr,                            # Selected output metrics 
 ```
 
 ## Element: input parameter
-An input parameter for profiles.
+An input parameter, for profiles.
 Commented example below:
 ```
 uid: traffic-pattern                    # Unique ID
@@ -40,6 +40,8 @@ description: >                          # Full markdown description
 ```
 
 ## Element: observed metric
+An observed metric, for profiles.
+Commented example below:
 ```
 uid: ambient-interference                            # Unique ID
 name: Ambient Interference                           # Brief textual description
@@ -48,6 +50,8 @@ description: >                                       # Full markdown description
 ```
 
 ## Element: output metric
+An output metric, for profiles.
+Commented example below:
 ```
 uid: e2e-pdr                                   # Unique ID
 name: PDR (%)                                  # Brief textual description
@@ -57,8 +61,11 @@ description: >                                 # Full markdown description
 ```
 
 # Experimental results
+Experimental results link a profile, testbed, protocol, to create a setup.
+For each setup, a series of runs is provided.
 
 ## Element: testbed
+Testbed are defined as follows:
 ```
 uid: flocklab                                       # Unique ID
 name: Flocklab                                      # Brief textual description
@@ -68,6 +75,7 @@ www: https://www.flocklab.ethz.ch/                  # Web page URL
 ```
 
 ## Element: protocol
+Protocols are defined as follows:
 ```
 uid: protocol1                                       # Unique ID
 name: Protocol 1                                     # Brief textual description
@@ -76,6 +84,8 @@ description: >                                       # Full markdown description
 ```
 
 ## Element: setup
+A setup links a profile with a testbed and protocol, and provides configuration information.
+Commented example below:
 ```
 uid: setup1                                     # Unique ID for this setup
 profile: somepattern-4s                         # Associated profile (UID)
@@ -90,6 +100,8 @@ description: >                                  # Full markdown description of t
 ```
 
 ## Element: run
+A run reports on one execution of a setup.
+Commented example below:
 ```
 date: 2018-05-08 20:17:32            # Date of the run
 nodes: [ 1, 2, 3, 4, 5, 6, 7, 8 ]    # Nodes involved
