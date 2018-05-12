@@ -31,9 +31,9 @@ output-metrics: [ e2e-pdr,                            # Selected output metrics 
 An input parameter for profiles.
 Commented example below:
 ```
-uid: traffic-pattern
-name: Traffic Pattern
-description: >
+uid: traffic-pattern                    # Unique ID
+name: Traffic Pattern                   # Brief textual description
+description: >                          # Full markdown description
   The traffic pattern in space, e.g.:
     * "Data Collection"
     * "Many-to-many"
@@ -41,58 +41,63 @@ description: >
 
 ## Element: observed metric
 ```
-uid: ambient-interference
-name: Ambient Interference
-description: >
+uid: ambient-interference                            # Unique ID
+name: Ambient Interference                           # Brief textual description
+description: >                                       # Full markdown description
   The measured ambient interference during the run.
 ```
 
 ## Element: output metric
 ```
-uid: e2e-pdr
-name: PDR (%)
-description: >
-  The end-to-end Packet Delivery Ratio (PDR), at application-layer.
-  In percent.
+uid: e2e-pdr                                   # Unique ID
+name: PDR (%)                                  # Brief textual description
+description: >                                 # Full markdown description
+  The end-to-end Packet Delivery Ratio (PDR),
+  at application-layer. In percent.
 ```
 
 # Experimental results
 
 ## Element: testbed
 ```
-uid: flocklab
-name: Flocklab
-description: >
+uid: flocklab                                       # Unique ID
+name: Flocklab                                      # Brief textual description
+description: >                                      # Full markdown description
   This is a *markdown* description of the testbed.
-www: https://www.flocklab.ethz.ch/
+www: https://www.flocklab.ethz.ch/                  # Web page URL
 ```
 
 ## Element: protocol
 ```
-uid: protocol1
-name: Protocol 1
-description: >
+uid: protocol1                                       # Unique ID
+name: Protocol 1                                     # Brief textual description
+description: >                                       # Full markdown description
   This is a *markdown* description of the protocol.
 ```
 
 ## Element: setup
 ```
-uid: setup1
-profile: somepattern-4s
-testbed: indriya
-protocol: protocol1
-configuration: low power
-description: >
-  This describes how the protocol was configured,
-  and any other relevant aspect.
-  This example showcases a low-power configuration for a given protocol.
+uid: setup1                                     # Unique ID for this setup
+profile: somepattern-4s                         # Associated profile (UID)
+testbed: indriya                                # Associated testbed (UID)
+protocol: protocol1                             # Associated protocol (UID)
+configuration: low power                        # Brief textual description of the protocol configuration
+description: >                                  # Full markdown description of the setup
+  This describes how the protocol was
+  configured, and any other relevant aspect.
+  This example showcases a low-power
+  configuration for a given protocol.
 ```
 
 ## Element: run
 ```
-date: 2018-05-08 20:17:32
-nodes: [ 1, 2, 3, 4, 5, 6, 7, 8 ]
-e2e-pdr: [ 99.7, 99.2, 98.7, 100, 99.5, 100, 98.2, 99.1 ]
+date: 2018-05-08 20:17:32                                  # Date of the run
+nodes: [ 1, 2, 3, 4, 5, 6, 7, 8 ]                          # Nodes involved
+                                                           # For each output/observed metric,
+                                                           # one entry per measurement. Depending
+                                                           # on what the metric defines, can be
+                                                           # e.g. per-node, per-packet, etc.
+e2e-pdr: [ 99.7, 99.2, 98.7, 100, 99.5, 100, 98.2, 99.1 ]  
 e2e-latency: [ 120, 170, 182, 152, 50, 280, 160, 100 ]
 power: [ 1.05, 1.54, 1.20, 0.98, 2.43, 1.89, 1.45, 1.20 ]
 link-prr: [ 70, 22, 31, 74, 91, 88, 78, 90 ]
