@@ -9,19 +9,19 @@ An IoT-Bench evaluation profile.
 Consists in value assignments to a number of input parameters, as well as a selection of relevant output and observed metrics.
 A commented example is given below:
 ```
-uid: somepattern-4s                                   # Unique ID for this profile
-name: A given pattern, 4s                             # Brief textual description
-description: >                                        # Full textual description (markdown)
+uid: somepattern-4s                          # Unique ID for this profile
+name: A given pattern, 4s                    # Brief textual description
+description: >                               # Full textual description (markdown)
   This is a *markdown* description of the profile.
   Multiple lines are allowed, and so are:
     * Item lists
     * And basically any other markdown stuff
-input-parameters:                                     # Input parameter values. For now, textual.
-  traffic-pattern: Some pattern (space domain)
-  traffic-period: 4s
-  traffic-payload: 8B
-observed-metrics: []                                  # Selected observed metrics (must be measured)
-output-metrics: [ e2e-pdr,                            # Selected output metrics (must be measured)
+input-parameters:                            # Input parameter values. For now, textual
+  traffic-pattern: Some pattern              # Pattern, in the space domain
+  traffic-period: 4s                         # Traffic period. Single value or range (X--Y)
+  traffic-payload: 8B                        # Traffic payload. Single value or range (X--Y)
+observed-metrics: []                         # Selected observed metrics (must be measured)
+output-metrics: [ e2e-pdr,                   # Selected output metrics (must be measured)
                   e2e-latency,
                   power,
                   link-prr ]
