@@ -105,11 +105,11 @@ Commented example below:
 ```
 date: 2018-05-08 20:17:32            # Date of the run
 nodes: [ 1, 2, 3, 4, 5, 6, 7, 8 ]    # Nodes involved
+
                                      # For each output/observed metric,
                                      # one entry per measurement. Depending
                                      # on what the metric defines, can be
                                      # e.g. per-node, per-packet, etc.
-
 e2e-pdr: [ 99.7, 99.2, 98.7, 100, 99.5, 100, 98.2, 99.1 ]  
 e2e-latency: [ 120, 170, 182, 152, 50, 280, 160, 100 ]
 power: [ 1.05, 1.54, 1.20, 0.98, 2.43, 1.89, 1.45, 1.20 ]
