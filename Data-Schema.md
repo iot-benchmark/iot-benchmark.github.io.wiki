@@ -87,12 +87,12 @@ description: >                                       # Full markdown description
 A setup links a profile with a testbed and protocol, and provides configuration information.
 Commented example below:
 ```
-uid: setup1                                     # Unique ID for this setup
-profile: somepattern-4s                         # Associated profile (UID)
-testbed: indriya                                # Associated testbed (UID)
-protocol: protocol1                             # Associated protocol (UID)
-configuration: low power                        # Brief textual description of the protocol configuration
-description: >                                  # Full markdown description of the setup
+uid: setup1                             # Unique ID for this setup
+profile: somepattern-4s                 # Associated profile (UID)
+testbed: indriya                        # Associated testbed (UID)
+protocol: protocol1                     # Associated protocol (UID)
+configuration: low power                # Brief textual description of the protocol configuration
+description: >                          # Full markdown description of the setup
   This describes how the protocol was
   configured, and any other relevant aspect.
   This example showcases a low-power
