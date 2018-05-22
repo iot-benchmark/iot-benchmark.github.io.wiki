@@ -4,10 +4,10 @@ This is currently simply done as commented YAML.
 # Overview
 
 At its higher level, the benchmark is structured into four types of components
-* [Profiles](#Profiles)
-* Protocols
-* Experimental setups
-* Results
+* [Profiles](#profiles)
+* [Protocols](#protocols)
+* [Experimental setups](#experimental-setups)
+* [Results](#results)
 
 # Profiles
 
