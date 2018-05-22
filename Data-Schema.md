@@ -1,13 +1,27 @@
 This page describes the data schema used for this repository.
 This is currently simply done as commented YAML.
 
+# Overview
+
+At its higher level, the benchmark is structured into four types of components
+* Profiles
+* Protocols
+* Experimental setups
+* Results
+
 # Profiles
 
-## Element: profile
+An IoT-Bench profile is composed of
+* An unique ID
+* A list of input parameters and their value
+* A list of output metrics to be reported
+* A list of observable metrics to be reported
 
-An IoT-Bench evaluation profile.
-Consists in value assignments to a number of input parameters, as well as a selection of relevant output and observed metrics.
-A commented example is given below:
+Plus optionally
+* A name
+* A textual description
+
+Commented example
 ```
 uid: somepattern-4s                      # Unique ID for this profile
 name: A given pattern, 4s                # Brief textual description
@@ -26,6 +40,71 @@ output-metrics: [ e2e-pdr,               # Selected output metrics (must be meas
                   power,
                   link-prr ]
 ```
+
+
+# Protocols
+
+A protocol description contains
+* An unique ID
+
+Plus optionally 
+* A name
+* A textual description
+* Link to source code
+* Link to articles and/or other resources
+
+Commented example
+```
+uid: protocol1                                       # Unique ID
+name: Protocol 1                                     # Brief textual description
+description: >                                       # Full markdown description
+  This is a *markdown* description of the protocol.
+```
+
+# Experimental Setup
+
+An experimental setup description contains
+* An unique ID
+* A platform name
+* A radio chip name
+* An environment category: Testbed, Simulator, or Ad-hoc
+* The environment ID, if defined
+
+Plus optionally 
+* A name
+* A textual description
+
+Commented example
+```
+uid: xpsetup1                                          # Unique ID
+name: telosB_flocklab                                  # Brief textual description
+platform: TmoteSky                                     # Platform name
+chip: cc2420                                           # Radio chip name
+env_category: testbed                                  # Test environment category
+env_id: flocklab                                       # Test environment ID if defined 
+description: >                                         # Full markdown description
+  This is a *markdown* description of the experimental setup.
+```
+
+# Results
+An IoT-bench result contains
+* An unique ID
+* A profile ID
+* A protocol ID
+* An experimental setup ID
+* A set of run IDs
+
+Plus optionally 
+* A name
+* A textual description, with a free label (e.g., high bandwidth) or by reporting the values of key parameters (e.g., LWB_ROUND_PERIOD = 1)
+* A testbed configuration file (e.g., Flocklab XML template)
+* The complete list of node IDs (only relevant for testbeds)
+* A simulation file, if you report results from Cooja or Renode or ...
+* A source code repo URL with the commit ID from your test
+* ... anything else relevant
+
+---
+Everything below is WiP
 
 ## Element: input parameter
 An input parameter, for profiles.
@@ -74,14 +153,7 @@ description: >                                      # Full markdown description
 www: https://www.flocklab.ethz.ch/                  # Web page URL
 ```
 
-## Element: protocol
-Protocols are defined as follows:
-```
-uid: protocol1                                       # Unique ID
-name: Protocol 1                                     # Brief textual description
-description: >                                       # Full markdown description
-  This is a *markdown* description of the protocol.
-```
+
 
 ## Element: setup
 A setup links a profile with a testbed and protocol, and provides configuration information.
