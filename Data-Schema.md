@@ -4,7 +4,7 @@ This is currently simply done as commented YAML.
 # Overview
 
 At its higher level, the benchmark is structured into four types of components
-* Profiles
+* [Profiles](Profiles)
 * Protocols
 * Experimental setups
 * Results
@@ -41,7 +41,6 @@ output-metrics: [ e2e-pdr,               # Selected output metrics (must be meas
                   link-prr ]
 ```
 
-
 # Protocols
 
 A protocol description contains
@@ -76,13 +75,13 @@ Plus optionally
 
 Commented example
 ```
-uid: xpsetup1                                          # Unique ID
-name: telosB_flocklab                                  # Brief textual description
-platform: TmoteSky                                     # Platform name
-chip: cc2420                                           # Radio chip name
-env_category: testbed                                  # Test environment category
-env_id: flocklab                                       # Test environment ID if defined 
-description: >                                         # Full markdown description
+uid: xpsetup1                                     # Unique ID
+name: telosB_flocklab                             # Brief textual description
+platform: TmoteSky                                # Platform name
+chip: cc2420                                      # Radio chip name
+env_category: testbed                             # Test environment category
+env_id: flocklab                                  # Test environment ID if defined 
+description: >                                    # Full markdown description
   This is a *markdown* description of the experimental setup.
 ```
 
@@ -103,8 +102,10 @@ Plus optionally
 * A source code repo URL with the commit ID from your test
 * ... anything else relevant
 
+
 ---
 Everything below is WiP
+---
 
 ## Element: input parameter
 An input parameter, for profiles.
