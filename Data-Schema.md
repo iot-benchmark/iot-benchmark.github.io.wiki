@@ -60,7 +60,7 @@ description: >                                       # Full markdown description
   This is a *markdown* description of the protocol.
 ```
 
-# Experimental Setup
+# Experimental Setups
 
 An experimental setup description contains
 * An unique ID
