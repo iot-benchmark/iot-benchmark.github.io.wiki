@@ -1,7 +1,7 @@
 This page describes the data schema used for this repository.
 This is currently simply done as commented YAML.
 
-# Overview
+# General structure
 
 At its higher level, the benchmark is structured into four types of components
 * [Profiles](#profiles)
@@ -9,7 +9,8 @@ At its higher level, the benchmark is structured into four types of components
 * [Experimental setups](#experimental-setups)
 * [Results](#results)
 
-# Profiles
+
+## Profiles
 
 An IoT-Bench profile is composed of
 * An unique ID
@@ -41,7 +42,7 @@ output-metrics: [ e2e-pdr,               # Selected output metrics (must be meas
                   link-prr ]
 ```
 
-# Protocols
+## Protocols
 
 A protocol description contains
 * An unique ID
@@ -60,7 +61,7 @@ description: >                                       # Full markdown description
   This is a *markdown* description of the protocol.
 ```
 
-# Experimental Setups
+## Experimental Setups
 
 An experimental setup description contains
 * An unique ID
@@ -85,7 +86,7 @@ description: >                                    # Full markdown description
   This is a *markdown* description of the experimental setup.
 ```
 
-# Results
+## Results
 An IoT-bench result contains
 * An unique ID
 * A profile ID
@@ -104,7 +105,15 @@ Plus optionally
 
 
 ---
+---
+---
+---
+---
 Everything below is WiP
+---
+---
+---
+---
 ---
 
 ## Element: input parameter
