@@ -24,7 +24,7 @@ Plus optionally
 
 Commented example
 ```
-uid: somepattern-4s                      # Unique ID for this profile
+profile_id: somepattern-4s               # Unique ID for this profile
 name: A given pattern, 4s                # Brief textual description
 description: >                           # Full textual description (markdown)
   This is a *markdown* description of the profile.
