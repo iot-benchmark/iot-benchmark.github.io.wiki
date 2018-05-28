@@ -55,7 +55,7 @@ Plus optionally
 
 Commented example
 ```
-uid: protocol1                                       # Unique ID
+protocol_id: protocol1                               # Unique ID
 name: Protocol 1                                     # Brief textual description
 description: >                                       # Full markdown description
   This is a *markdown* description of the protocol.
@@ -65,8 +65,8 @@ description: >                                       # Full markdown description
 
 An experimental setup description contains
 * An unique ID
-* A platform name
-* A radio chip name
+* A platform ID
+* A radio chip ID
 * An environment category: Testbed, Simulator, or Ad-hoc
 * The environment ID, if defined
 
@@ -76,10 +76,10 @@ Plus optionally
 
 Commented example
 ```
-uid: xpsetup1                                     # Unique ID
+setup_id: xpsetup1                                # Unique ID
 name: telosB_flocklab                             # Brief textual description
-platform: TmoteSky                                # Platform name
-chip: cc2420                                      # Radio chip name
+platform_id: tmote                                # Platform name
+radio_id: cc2420                                  # Radio chip name
 env_category: testbed                             # Test environment category
 env_id: flocklab                                  # Test environment ID if defined 
 description: >                                    # Full markdown description
@@ -87,7 +87,9 @@ description: >                                    # Full markdown description
 ```
 
 ## Results
-An IoT-bench result contains
+
+An IoTBench _result_ is the association of the experimental data collected and the complete (and formalized) description of the experiment.
+The result component contains
 * An unique ID
 * A profile ID
 * A protocol ID
@@ -104,21 +106,21 @@ Plus optionally
 * ... anything else relevant
 
 
----
----
----
----
----
-Everything below is WiP
----
----
----
----
----
+# Base components
 
-## Element: input parameter
+The overview section above describes the four top-level components structuring the IoTBench repository - [Profiles](#profiles), [Protocols](#protocols), [Experimental setups](#experimental-setups), and [Results](#results). Those components are built atop base components which are listed and described in this section.
+
+## Profile - Base components
+
+> _A profile is a possibly partial assignment of concrete values to input parameters, and a precise definition of observed and output metrics to be measured._
+
+To enable accurate comparison of results, IoTBench formalizes [input parameters](#input-parameters), [observed metrics](#observed-metrics), and [output metrics](output-metrics), their mapping to the profiles, and how the metrics should be computed.
+
+### Input parameters
 An input parameter, for profiles.
-Commented example below:
+
+[example to update]
+Commented example
 ```
 uid: traffic-pattern                    # Unique ID
 name: Traffic Pattern                   # Brief textual description
@@ -128,9 +130,11 @@ description: >                          # Full markdown description
     * "Many-to-many"
 ```
 
-## Element: observed metric
+### Observed metrics
 An observed metric, for profiles.
-Commented example below:
+
+[example to update]
+Commented example
 ```
 uid: ambient-interference                            # Unique ID
 name: Ambient Interference                           # Brief textual description
@@ -138,9 +142,11 @@ description: >                                       # Full markdown description
   The measured ambient interference during the run.
 ```
 
-## Element: output metric
+### Output metrics
 An output metric, for profiles.
-Commented example below:
+
+[example to update]
+Commented example
 ```
 uid: e2e-pdr                                   # Unique ID
 name: PDR (%)                                  # Brief textual description
@@ -149,50 +155,114 @@ description: >                                 # Full markdown description
   at application-layer. In percent.
 ```
 
-# Experimental results
-Experimental results link a profile, testbed, protocol, to create a setup.
-For each setup, a series of runs is provided.
+## Experimental setup - Base components
 
-## Element: testbed
-Testbed are defined as follows:
+The same protocol running against the same profile will lead to different results on different experimental setups. Thus, fairly comparing IoTBench results requires to clearly specify the setup used to produce a given result. 
+Looking for a balance between usability and accuracy, IoTBench formalizes a setup as a [radio](#radio), a [platform](#platform), and an [environment](#environment).
+
+### Radio
+
+The _radio_ components describes the radio front-end used for an experiment. It has to be the same on all nodes. The radio component contains
+* An unique ID
+* A link to the data sheet
+
+Plus optionally
+* A name
+* A textual description
+* The modulation scheme
+* A link to the data sheet
+* ... etc. 
+
+Commented example
 ```
-uid: flocklab                                       # Unique ID
+radio_id: cc2420                                  # Unique ID
+name: TI CC2420                                  # Brief textual description
+description: >                                 # Full markdown description
+  ChipCom from Texas Instrument. 
+  Compatible with the IEEE 802.15.4 standard.
+  Radio chip embedded on the Tmote Sky (TelosB).
+```
+
+### Platform
+
+A platform (or _mote_) is a physical device used for an experiment. The platform component contains
+* An unique ID
+* A radio ID
+* A link to the platform description
+
+Plus optionally 
+* A name
+* A textual description
+* A link to the manufacturer if commercially avaiable
+* ... etc. 
+
+> Having both _platform_ and _radio_ components enables one to 
+- compare different platforms featuring the same radio (only the radio is fixed)
+- do platform-specific comparisons (the whole platform is fixed)
+
+Commented example
+```
+platform_id: tmote							# Unique ID
+radio_id: cc2420  							# Embedded radio chip ID
+name: Tmote Sky								# Brief textual description
+```
+
+### Environment
+
+The environment describes how the experiment is physically conducted. IoTBench formalizes three categories of environment: a [testbed](#testbed), a [simulator](#simulator), and an ad-hoc network.
+The testbed and simulator categories are reserved for publically accessible environments (be it a physical testbed or some software). All other experiemental setups belong to the `ad-hoc` cotegory.
+
+
+A environment component contains
+* A unique ID
+* The environment category (`testbed`, `simulator`, or `ad-hoc`)
+
+If the category is `testbed`
+* A link to the testbed interface
+
+If the category is `simulator`
+* A link to the simulator software
+* A version of the software
+
+Plus optionally
+* A name
+* A textual description
+
+Commented example
+```
+env_id: flocklab                                       # Unique ID
+env_category: testbed
 name: Flocklab                                      # Brief textual description
 description: >                                      # Full markdown description
   This is a *markdown* description of the testbed.
 www: https://www.flocklab.ethz.ch/                  # Web page URL
 ```
 
+## Result - The _run_ base component
 
+An IoTBench _result_ component contains the complete description of the experiment (i.e., profile, protocol, and experimental setup), plus the actual data that has been collected. Data is reported using the _run_ component, which contains
 
-## Element: setup
-A setup links a profile with a testbed and protocol, and provides configuration information.
-Commented example below:
+* A unique ID
+* A timestamp
+* The values of all observed metrics
+* The values of all output metrics
+
+Plus optionally,
+* A textual description
+
+Commented example
 ```
-uid: setup1                      # Unique ID for this setup
-profile: somepattern-4s          # Associated profile (UID)
-testbed: indriya                 # Associated testbed (UID)
-protocol: protocol1              # Associated protocol (UID)
-configuration: low power         # Textual description of the protocol configuration
-description: >                   # Full markdown description of the setup
-  This describes how the protocol was
-  configured, and any other relevant aspect.
-  This example showcases a low-power
-  configuration for a given protocol.
-```
+run_id: data-col1\_lwb\_telosB\_flocklab\_01 	# Unique ID
+timestamp: 2018-05-08 20:17:32            		# Date of the run
+	# For each output/observed metric,
+	# one entry per measurement. Depending
+	# on what the metric defines, can be
+	# e.g. per-node, per-packet, etc.
 
-## Element: run
-A run reports on one execution of a setup.
-Commented example below:
-```
-date: 2018-05-08 20:17:32            # Date of the run
-nodes: [ 1, 2, 3, 4, 5, 6, 7, 8 ]    # Nodes involved
-
-                                     # For each output/observed metric,
-                                     # one entry per measurement. Depending
-                                     # on what the metric defines, can be
-                                     # e.g. per-node, per-packet, etc.
-e2e-pdr: [ 99.7, 99.2, 98.7, 100, 99.5, 100, 98.2, 99.1 ]  
+	> Observed metrics
+number-nodes: 8									# Number of nodes involved
+	> Output metrics
+e2e-pdr: [ 99.7, 99.2, 98.7, 100, 995, 100, 98.2, 99.1 ]
 e2e-latency: [ 120, 170, 182, 152, 50, 280, 160, 100 ]
 power: [ 1.05, 1.54, 1.20, 0.98, 2.43, 1.89, 1.45, 1.20 ]
 link-prr: [ 70, 22, 31, 74, 91, 88, 78, 90 ]
