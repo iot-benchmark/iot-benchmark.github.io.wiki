@@ -197,21 +197,20 @@ Plus optionally
 * ... etc. 
 
 > Having both _platform_ and _radio_ components enables one to 
-- compare different platforms featuring the same radio (only the radio is fixed)
-- do platform-specific comparisons (the whole platform is fixed)
+> - compare different platforms featuring the same radio (only the radio is fixed)
+> - do platform-specific comparisons (the whole platform is fixed)
 
 Commented example
 ```
-platform_id: tmote							# Unique ID
-radio_id: cc2420  							# Embedded radio chip ID
-name: Tmote Sky								# Brief textual description
+platform_id: tmote			# Unique ID
+radio_id: cc2420  			# Embedded radio chip ID
+name: Tmote Sky				# Brief textual description
 ```
 
 ### Environment
 
 The environment describes how the experiment is physically conducted. IoTBench formalizes three categories of environment: a [testbed](#testbed), a [simulator](#simulator), and an ad-hoc network.
 The testbed and simulator categories are reserved for publically accessible environments (be it a physical testbed or some software). All other experiemental setups belong to the `ad-hoc` cotegory.
-
 
 A environment component contains
 * A unique ID
@@ -240,7 +239,9 @@ www: https://www.flocklab.ethz.ch/                  # Web page URL
 
 ## Result - The _run_ base component
 
-An IoTBench _result_ component contains the complete description of the experiment (i.e., profile, protocol, and experimental setup), plus the actual data that has been collected. Data is reported using the _run_ component, which contains
+An IoTBench _result_ component contains the complete description of the experiment (i.e., profile, protocol, and experimental setup), plus the actual data that has been collected. 
+
+Data is reported using the _run_ component, which contains
 
 * A unique ID
 * A timestamp
