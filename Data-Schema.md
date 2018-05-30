@@ -1,13 +1,56 @@
-This page describes the data schema used for this repository.
-This is currently simply done as commented YAML.
+This page describes the data schema used to structure the IoTBench repository. 
 
-# General structure
+An IoTBench [result](#results) links together four [top-level components](#top-level-components) an application [profile](#profiles), a [protocol](#protocols) under test, the [experimental setup](#experimental-setups), and the data collected across a set of [runs](#runs).  
 
-At its higher level, the benchmark is structured into four types of components
+The profile and experimental setup top-level components are themselves built atop [base components](#base-components).
+
+All components are made a minimal set of compulsory fields, plus an open list of optional ones.
+Currently, everything is written using commented YAML.
+
+# IoTBench overview
+```
+Result ----- Profile -------- Input parameter  
+	  |                |- Observed metric  
+	  |                |- Output metric  
+	  |  
+	  |- Protocol  
+	  |  
+	  |- Exp. setup ----- Radio  
+	  |                |- Platform  
+	  |                |- Environment  
+	  |  
+	  |- { Run }  ------- Timestamp  
+		           |- Values for observed metric  
+		           |- Values for output metric  
+```
+
+# Top-level components
+
+The IoTBench repository is meant to be a collection of [results](#results). Results links together
 * [Profiles](#profiles)
 * [Protocols](#protocols)
-* [Experimental setups](#experimental-setups)
-* [Results](#results)
+* [Experimental setups](#experimental-setups) and 
+* [Runs](#runs)
+
+
+## Results
+
+An IoTBench _result_ is the association of the experimental data collected and the complete (and formalized) description of the experiment.  
+The result component contains
+* An unique ID
+* A profile ID
+* A protocol ID
+* An experimental setup ID
+* A set of run IDs
+
+Plus optionally 
+* A name
+* A textual description, with a free label (e.g., high bandwidth) or by reporting the values of key parameters (e.g., LWB_ROUND_PERIOD = 1)
+* A testbed configuration file (e.g., Flocklab XML template)
+* The complete list of node IDs (only relevant for testbeds)
+* A simulation file, if you report results from Cooja or Renode or ...
+* A source code repo URL with the commit ID from your test
+* ... anything else relevant
 
 
 ## Profiles
@@ -86,25 +129,34 @@ description: >                                    # Full markdown description
   This is a *markdown* description of the experimental setup.
 ```
 
-## Results
+## Runs
+The _run_ component contains the actual data that has been collected during a given experiment.  
+It contains
+* A unique ID
+* A timestamp
+* The values of all observed metrics
+* The values of all output metrics
 
-An IoTBench _result_ is the association of the experimental data collected and the complete (and formalized) description of the experiment.
-The result component contains
-* An unique ID
-* A profile ID
-* A protocol ID
-* An experimental setup ID
-* A set of run IDs
+Plus optionally,
+* A textual description
 
-Plus optionally 
-* A name
-* A textual description, with a free label (e.g., high bandwidth) or by reporting the values of key parameters (e.g., LWB_ROUND_PERIOD = 1)
-* A testbed configuration file (e.g., Flocklab XML template)
-* The complete list of node IDs (only relevant for testbeds)
-* A simulation file, if you report results from Cooja or Renode or ...
-* A source code repo URL with the commit ID from your test
-* ... anything else relevant
+Commented example
+```
+run_id: data-col1\_lwb\_telosB\_flocklab\_01 	# Unique ID
+timestamp: 2018-05-08 20:17:32            		# Date of the run
+	# For each output/observed metric,
+	# one entry per measurement. Depending
+	# on what the metric defines, can be
+	# e.g. per-node, per-packet, etc.
 
+	> Observed metrics
+number-nodes: 8									# Number of nodes involved
+	> Output metrics
+e2e-pdr: [ 99.7, 99.2, 98.7, 100, 995, 100, 98.2, 99.1 ]
+e2e-latency: [ 120, 170, 182, 152, 50, 280, 160, 100 ]
+power: [ 1.05, 1.54, 1.20, 0.98, 2.43, 1.89, 1.45, 1.20 ]
+link-prr: [ 70, 22, 31, 74, 91, 88, 78, 90 ]
+```
 
 # Base components
 
@@ -235,36 +287,4 @@ name: Flocklab                                      # Brief textual description
 description: >                                      # Full markdown description
   This is a *markdown* description of the testbed.
 www: https://www.flocklab.ethz.ch/                  # Web page URL
-```
-
-## Result - The _run_ base component
-
-An IoTBench _result_ component contains the complete description of the experiment (i.e., profile, protocol, and experimental setup), plus the actual data that has been collected. 
-
-Data is reported using the _run_ component, which contains
-
-* A unique ID
-* A timestamp
-* The values of all observed metrics
-* The values of all output metrics
-
-Plus optionally,
-* A textual description
-
-Commented example
-```
-run_id: data-col1\_lwb\_telosB\_flocklab\_01 	# Unique ID
-timestamp: 2018-05-08 20:17:32            		# Date of the run
-	# For each output/observed metric,
-	# one entry per measurement. Depending
-	# on what the metric defines, can be
-	# e.g. per-node, per-packet, etc.
-
-	> Observed metrics
-number-nodes: 8									# Number of nodes involved
-	> Output metrics
-e2e-pdr: [ 99.7, 99.2, 98.7, 100, 995, 100, 98.2, 99.1 ]
-e2e-latency: [ 120, 170, 182, 152, 50, 280, 160, 100 ]
-power: [ 1.05, 1.54, 1.20, 0.98, 2.43, 1.89, 1.45, 1.20 ]
-link-prr: [ 70, 22, 31, 74, 91, 88, 78, 90 ]
 ```
