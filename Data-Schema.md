@@ -37,7 +37,7 @@ The IoTBench repository is meant to be a collection of [results](#results). Resu
 
 An IoTBench _result_ is the association of the experimental data collected and the complete (and formalized) description of the experiment.  
 The result component contains
-* An unique ID
+* A unique ID
 * A profile ID
 * A protocol ID
 * An experimental setup ID
@@ -56,7 +56,7 @@ Plus optionally
 ## Profiles
 
 An IoT-Bench profile is composed of
-* An unique ID
+* A unique ID
 * A list of input parameters and their value
 * A list of output metrics to be reported
 * A list of observable metrics to be reported
@@ -88,7 +88,7 @@ output-metrics: [ e2e-pdr,               # Selected output metrics (must be meas
 ## Protocols
 
 A protocol description contains
-* An unique ID
+* A unique ID
 
 Plus optionally 
 * A name
@@ -107,7 +107,7 @@ description: >                                       # Full markdown description
 ## Experimental Setups
 
 An experimental setup description contains
-* An unique ID
+* A unique ID
 * A platform ID
 * A radio chip ID
 * An environment category: Testbed, Simulator, or Ad-hoc
@@ -215,7 +215,7 @@ Looking for a balance between usability and accuracy, IoTBench formalizes a setu
 ### Radio
 
 The _radio_ components describes the radio front-end used for an experiment. It has to be the same on all nodes. The radio component contains
-* An unique ID
+* A unique ID
 * A link to the data sheet
 
 Plus optionally
@@ -238,7 +238,7 @@ description: >                                 # Full markdown description
 ### Platform
 
 A platform (or _mote_) is a physical device used for an experiment. The platform component contains
-* An unique ID
+* A unique ID
 * A radio ID
 * A link to the platform description
 
