@@ -1,10 +1,10 @@
 This page describes the data schema used to structure the IoTBench repository. 
 
-An IoTBench [result](#results) links together four [top-level components](#top-level-components) an application [profile](#profiles), a [protocol](#protocols) under test, the [experimental setup](#experimental-setups), and the data collected across a set of [runs](#runs).  
+An IoTBench [result](#results) links together four [top-level components](#top-level-components): an application [profile](#profiles), a [protocol](#protocols) under test, the [experimental setup](#experimental-setups), and the data collected across a set of [runs](#runs).  
 
 The profile and experimental setup top-level components are themselves built atop [base components](#base-components).
 
-All components are made a minimal set of compulsory fields, plus an open list of optional ones.
+All components are made of a minimal set of compulsory fields, plus an open list of optional ones.
 Currently, everything is written using commented YAML.
 
 # IoTBench overview
