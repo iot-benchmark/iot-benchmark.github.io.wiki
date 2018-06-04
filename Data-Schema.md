@@ -8,20 +8,8 @@ All components are made of a minimal set of compulsory fields, plus an open list
 Currently, everything is written using commented YAML.
 
 # IoTBench overview
-```
-Result ----- Profile -------- Input parameter  
-	  |                |- Observed metric  
-	  |                |- Output metric  
-	  |  
-	  |- Protocol  
-	  |  
-	  |- Exp. setup ----- Platform  
-	  |                |- Environment  
-	  |  
-	  |- { Run }  ------- Timestamp  
-		           |- Values for observed metric  
-		           |- Values for output metric  
-```
+
+![Visual overview of the IoTBench structure](/Ressources/IoTBench-overview.png)
 
 # Top-level components
 
