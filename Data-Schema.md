@@ -15,8 +15,7 @@ Result ----- Profile -------- Input parameter
 	  |  
 	  |- Protocol  
 	  |  
-	  |- Exp. setup ----- Radio  
-	  |                |- Platform  
+	  |- Exp. setup ----- Platform  
 	  |                |- Environment  
 	  |  
 	  |- { Run }  ------- Timestamp  
