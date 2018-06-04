@@ -9,7 +9,7 @@ Currently, everything is written using commented YAML.
 
 # IoTBench overview
 
-![Visual overview of the IoTBench structure](/Ressources/IoTBench-overview.png)
+[[/Ressources/IoTBench-overview.png|alt=Visual overview of the IoTBench structure]]
 
 # Top-level components
 
