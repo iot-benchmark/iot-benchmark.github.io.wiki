@@ -108,7 +108,6 @@ description: >                                       # Full markdown description
 An experimental setup description contains
 * A unique ID
 * A platform ID
-* A radio chip ID
 * An environment category: Testbed, Simulator, or Ad-hoc
 * The environment ID, if defined
 
@@ -121,7 +120,6 @@ Commented example
 setup_id: xpsetup1                                # Unique ID
 name: telosB_flocklab                             # Brief textual description
 platform_id: tmote                                # Platform name
-radio_id: cc2420                                  # Radio chip name
 env_category: testbed                             # Test environment category
 env_id: flocklab                                  # Test environment ID if defined 
 description: >                                    # Full markdown description
@@ -211,50 +209,24 @@ description: >                                 # Full markdown description
 The same protocol running against the same profile will lead to different results on different experimental setups. Thus, fairly comparing IoTBench results requires to clearly specify the setup used to produce a given result. 
 Looking for a balance between usability and accuracy, IoTBench formalizes a setup as a [radio](#radio), a [platform](#platform), and an [environment](#environment).
 
-### Radio
-
-The _radio_ components describes the radio front-end used for an experiment. It has to be the same on all nodes. The radio component contains
-* A unique ID
-* A link to the data sheet
-
-Plus optionally
-* A name
-* A textual description
-* The modulation scheme
-* A link to the data sheet
-* ... etc. 
-
-Commented example
-```
-radio_id: cc2420                                  # Unique ID
-name: TI CC2420                                  # Brief textual description
-description: >                                 # Full markdown description
-  ChipCom from Texas Instrument. 
-  Compatible with the IEEE 802.15.4 standard.
-  Radio chip embedded on the Tmote Sky (TelosB).
-```
-
 ### Platform
 
 A platform (or _mote_) is a physical device used for an experiment. The platform component contains
 * A unique ID
-* A radio ID
 * A link to the platform description
 
 Plus optionally 
 * A name
 * A textual description
+* The embedded radio chip
+
 * A link to the manufacturer if commercially avaiable
 * ... etc. 
-
-> Having both _platform_ and _radio_ components enables one to 
-> - compare different platforms featuring the same radio (only the radio is fixed)
-> - do platform-specific comparisons (the whole platform is fixed)
 
 Commented example
 ```
 platform_id: tmote			# Unique ID
-radio_id: cc2420  			# Embedded radio chip ID
+radio: cc2420 	 			# Embedded radio chip ID
 name: Tmote Sky				# Brief textual description
 ```
 
