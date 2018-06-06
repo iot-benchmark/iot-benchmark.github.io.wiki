@@ -240,33 +240,3 @@ platform_id: tmote			# Unique ID
 radio: cc2420 	 			# Embedded radio chip ID
 name: Tmote Sky				# Brief textual description
 ```
-
-### Category
-
-The environment category describes how the experiment is physically conducted. IoTBench formalizes three categories of environment: a [testbed](#testbed), a [simulator](#simulator), and an ad-hoc network.
-The testbed and simulator categories are reserved for publically accessible environments (be it a physical testbed or some software). All other experiemental setups belong to the `ad-hoc` cotegory.
-
-A category component contains
-* A unique ID
-* The environment category (`testbed`, `simulator`, or `ad-hoc`)
-
-If the category is `testbed`
-* A link to the testbed interface
-
-If the category is `simulator`
-* A link to the simulator software
-* A version of the software
-
-Plus optionally
-* A name
-* A textual description
-
-Commented example
-```
-env_category: testbed
-env_id: flocklab                                     # Unique ID
-name: Flocklab                                      # Brief textual description
-description: >                                      # Full markdown description
-  This is a *markdown* description of the testbed.
-www: https://www.flocklab.ethz.ch/                  # Web page URL
-```
