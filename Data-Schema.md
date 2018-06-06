@@ -1,6 +1,6 @@
 This page describes the data schema used to structure the IoTBench repository. 
 
-IoTBench is a benchmarking framework based on five [top-level components](#top-level-components): an application [profile](#profiles), a [protocol](#protocols) under test, the test [environment](#environments), the global experimental [setup](#setup), and the data that is collected across multiple [runs](#runs) for the same setup..  
+IoTBench is a benchmarking framework based on five [top-level components](#top-level-components): an application [profile](#profiles), a [protocol](#protocols) under test, the test [environment](#environments), the global experimental [setup](#setup), and the data that is collected across multiple [runs](#runs) for the same setup.  
 
 The profile and environment components are themselves built atop [base components](#base-components) (input parameters, platform used, etc.).
 
@@ -23,6 +23,7 @@ The IoTBench repository is a collection of
 * [Environments](#environments) 
 * [Setup](#setup) and 
 * [Runs](#runs)
+
 These five top-components are described in more details below.
 
 
@@ -79,13 +80,26 @@ description: >                                       # Full markdown description
 
 ## Environment
 
-An IoTBench _environment_ description contains
+The same protocol running against the same profile will lead to different results on different environments. Thus, fairly comparing IoTBench results requires to clearly specify the environment used for a given experiment. 
+Looking for a balance between usability and accuracy, IoTBench formalizes an environment as a [platform](#platform) and an environment category.
+
+The environment category describes how the experiment is physically conducted. IoTBench formalizes three categories of environment: a [testbed](#testbed), a [simulator](#simulator), and an ad-hoc network.
+The testbed and simulator categories are reserved for publically accessible environments (be it a physical testbed or a software). All other environments belong to the `ad-hoc` category.
+
+Thus, an IoTBench _environment_ description contains
 * An environment ID
 * A platform ID
-* An environment category: Testbed, Simulator, or Ad-hoc
+* The environment category (`testbed`, `simulator`, or `ad-hoc`)
 * The environment ID, if defined
 
-Plus optionally 
+If the category is `testbed`
+* A link to the testbed interface
+
+If the category is `simulator`
+* A link to the simulator software
+* A version of the software
+
+Plus optionally
 * A name
 * A textual description
 
@@ -120,7 +134,7 @@ Plus optionally
 
 
 ## Runs
-An IoTBench _run_ component contains the actual data that has been collected for a given experiment setup.  
+An IoTBench _run_ component contains the actual data that has been collected for one run on a given experiment setup.  
 It contains
 * A run ID
 * A timestamp
@@ -203,8 +217,8 @@ description: >                                 # Full markdown description
 
 ## Environment - Base components
 
-The same protocol running against the same profile will lead to different results on different experimental setups. Thus, fairly comparing IoTBench results requires to clearly specify the setup used to produce a given result. 
-Looking for a balance between usability and accuracy, IoTBench formalizes a setup as a [radio](#radio), a [platform](#platform), and an [environment](#environment).
+The same protocol running against the same profile will lead to different results on different environments. Thus, fairly comparing IoTBench results requires to clearly specify the environment used for a given experiment. 
+Looking for a balance between usability and accuracy, IoTBench formalizes a setup as a [platform](#platform) and an environment[category](#category).
 
 ### Platform
 
@@ -227,12 +241,12 @@ radio: cc2420 	 			# Embedded radio chip ID
 name: Tmote Sky				# Brief textual description
 ```
 
-### Environment
+### Category
 
-The environment describes how the experiment is physically conducted. IoTBench formalizes three categories of environment: a [testbed](#testbed), a [simulator](#simulator), and an ad-hoc network.
+The environment category describes how the experiment is physically conducted. IoTBench formalizes three categories of environment: a [testbed](#testbed), a [simulator](#simulator), and an ad-hoc network.
 The testbed and simulator categories are reserved for publically accessible environments (be it a physical testbed or some software). All other experiemental setups belong to the `ad-hoc` cotegory.
 
-A environment component contains
+A category component contains
 * A unique ID
 * The environment category (`testbed`, `simulator`, or `ad-hoc`)
 
@@ -249,8 +263,8 @@ Plus optionally
 
 Commented example
 ```
-env_id: flocklab                                       # Unique ID
 env_category: testbed
+env_id: flocklab                                     # Unique ID
 name: Flocklab                                      # Brief textual description
 description: >                                      # Full markdown description
   This is a *markdown* description of the testbed.
