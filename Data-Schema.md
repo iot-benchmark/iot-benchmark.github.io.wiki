@@ -1,49 +1,35 @@
 This page describes the data schema used to structure the IoTBench repository. 
 
-An IoTBench [result](#results) links together four [top-level components](#top-level-components): an application [profile](#profiles), a [protocol](#protocols) under test, the [experimental setup](#experimental-setups), and the data collected across a set of [runs](#runs).  
+IoTBench is a benchmarking framework based on five [top-level components](#top-level-components): an application [profile](#profiles), a [protocol](#protocols) under test, the test [environment](#environments), the global experimental [setup](#setup), and the data that is collected across multiple [runs](#runs) for the same setup..  
 
-The profile and experimental setup top-level components are themselves built atop [base components](#base-components).
+The profile and environment components are themselves built atop [base components](#base-components) (input parameters, platform used, etc.).
 
 All components are made of a minimal set of compulsory fields, plus an open list of optional ones.
-Currently, everything is written using commented YAML.
+Currently, all components are described using commented YAML.
 
 # IoTBench overview
+
+The figure below provides an overview of IoTBench. 
+* On the left-side the generic components, which are used in multiple experiments. They can be seen as 'inputs' of IoTBench, in a loose sense.
+* On the right-side, the setup component describes a specific experiment instance (which profile, run by which protocol, on which environment). The collected data for a given setup is stored in a run component. They can be seen as 'outputs' of IoTBench.
 
 [[/Ressources/IoTBench-overview.png|alt=Visual overview of the IoTBench structure]]
 
 # Top-level components
 
-The IoTBench repository is meant to be a collection of [results](#results). Results links together
+The IoTBench repository is a collection of
 * [Profiles](#profiles)
 * [Protocols](#protocols)
-* [Experimental setups](#experimental-setups) and 
+* [Environments](#environments) 
+* [Setup](#setup) and 
 * [Runs](#runs)
-
-
-## Results
-
-An IoTBench _result_ is the association of the experimental data collected and the complete (and formalized) description of the experiment.  
-The result component contains
-* A unique ID
-* A profile ID
-* A protocol ID
-* An experimental setup ID
-* A set of run IDs
-
-Plus optionally 
-* A name
-* A textual description, with a free label (e.g., high bandwidth) or by reporting the values of key parameters (e.g., LWB_ROUND_PERIOD = 1)
-* A testbed configuration file (e.g., Flocklab XML template)
-* The complete list of node IDs (only relevant for testbeds)
-* A simulation file, if you report results from Cooja or Renode or ...
-* A source code repo URL with the commit ID from your test
-* ... anything else relevant
+These five top-components are described in more details below.
 
 
 ## Profiles
 
-An IoT-Bench profile is composed of
-* A unique ID
+An IoT-Bench _profile_ is composed of
+* A profile ID
 * A list of input parameters and their value
 * A list of output metrics to be reported
 * A list of observable metrics to be reported
@@ -74,8 +60,8 @@ output-metrics: [ e2e-pdr,               # Selected output metrics (must be meas
 
 ## Protocols
 
-A protocol description contains
-* A unique ID
+An IoTBench _protocol_ description contains
+* A protocol ID
 
 Plus optionally 
 * A name
@@ -91,10 +77,10 @@ description: >                                       # Full markdown description
   This is a *markdown* description of the protocol.
 ```
 
-## Experimental Setups
+## Environment
 
-An experimental setup description contains
-* A unique ID
+An IoTBench _environment_ description contains
+* An environment ID
 * A platform ID
 * An environment category: Testbed, Simulator, or Ad-hoc
 * The environment ID, if defined
@@ -105,7 +91,7 @@ Plus optionally
 
 Commented example
 ```
-setup_id: xpsetup1                                # Unique ID
+env_id: xpsetup1                                # Unique ID
 name: telosB_flocklab                             # Brief textual description
 platform_id: tmote                                # Platform name
 env_category: testbed                             # Test environment category
@@ -114,11 +100,31 @@ description: >                                    # Full markdown description
   This is a *markdown* description of the experimental setup.
 ```
 
-## Runs
-The _run_ component contains the actual data that has been collected during a given experiment.  
-It contains
+## Setup
+
+An IoTBench _setup_ describes (in a formalized manner) a specific experiment instance.
+The result component contains
 * A unique ID
+* A profile ID
+* A protocol ID
+* An environment ID
+
+Plus optionally 
+* A name
+* A textual description, with a free label (e.g., high bandwidth) or by reporting the values of key parameters (e.g., LWB_ROUND_PERIOD = 1)
+* A testbed configuration file (e.g., Flocklab XML test file)
+* The complete list of node IDs (only relevant for testbeds)
+* A simulation file, if you report results from Cooja or Renode or ...
+* A source code repo URL with the commit ID from your test
+* ... anything else relevant
+
+
+## Runs
+An IoTBench _run_ component contains the actual data that has been collected for a given experiment setup.  
+It contains
+* A run ID
 * A timestamp
+* A setup ID
 * The values of all observed metrics
 * The values of all output metrics
 
@@ -127,7 +133,8 @@ Plus optionally,
 
 Commented example
 ```
-run_id: data-col1\_lwb\_telosB\_flocklab\_01 	# Unique ID
+run_id:   data-col1\_lwb\_telosB\_flocklab\_01 	# Unique ID
+setup_id: data-col1\_lwb\_telosB\_flocklab	 	# Setup ID
 timestamp: 2018-05-08 20:17:32            		# Date of the run
 	# For each output/observed metric,
 	# one entry per measurement. Depending
@@ -143,9 +150,11 @@ power: [ 1.05, 1.54, 1.20, 0.98, 2.43, 1.89, 1.45, 1.20 ]
 link-prr: [ 70, 22, 31, 74, 91, 88, 78, 90 ]
 ```
 
+
 # Base components
 
-The overview section above describes the four top-level components structuring the IoTBench repository - [Profiles](#profiles), [Protocols](#protocols), [Experimental setups](#experimental-setups), and [Results](#results). Those components are built atop base components which are listed and described in this section.
+The previous section described the top-level components structuring the IoTBench repository.
+The profile and environment components are themselves built atop [base components](#base-components) (input parameters, platform used, etc.), which are listed and described in this section.
 
 ## Profile - Base components
 
@@ -192,7 +201,7 @@ description: >                                 # Full markdown description
   at application-layer. In percent.
 ```
 
-## Experimental setup - Base components
+## Environment - Base components
 
 The same protocol running against the same profile will lead to different results on different experimental setups. Thus, fairly comparing IoTBench results requires to clearly specify the setup used to produce a given result. 
 Looking for a balance between usability and accuracy, IoTBench formalizes a setup as a [radio](#radio), a [platform](#platform), and an [environment](#environment).
