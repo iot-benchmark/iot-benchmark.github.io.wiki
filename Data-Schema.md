@@ -78,7 +78,7 @@ description: >                                       # Full markdown description
   This is a *markdown* description of the protocol.
 ```
 
-## Environment
+## Environments
 
 The same protocol running against the same profile will lead to different results on different environments. Thus, fairly comparing IoTBench results requires to clearly specify the environment used for a given experiment. 
 Looking for a balance between usability and accuracy, IoTBench formalizes an environment as a [platform](#platform) and an environment category.
